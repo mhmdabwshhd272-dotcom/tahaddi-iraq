@@ -19,8 +19,10 @@ jobs:
           java-version: '21'
       - name: Build APK with Capacitor
         run: |
+          mkdir -p www
+          cp index.html www/index.html
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "تحدي العيلة العراقية" com.iraq.tahaddi --web-dir=.
+          npx cap init "Tahaddi Iraq" com.iraq.tahaddi --web-dir=www
           npx cap add android
           npx cap copy android
           cd android && ./gradlew assembleDebug
